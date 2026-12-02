@@ -27,8 +27,8 @@ Bug Fixes
   ``pvdeg.weather.repeat_annual_time_series()``. (:pull:`382`)
 - Write material database JSON files with LF line endings in
   ``pvdeg.utilities._add_material()`` so re-serializing an existing data file
-  (e.g.``O2permeation.json`` during tests) produces no spurious diff, including
-  on Windows. (:pull:`384`)
+  (e.g. ``O2permeation.json`` during tests) produces no spurious diff,
+  including on Windows. (:pull:`384`)
 
 
 Documentation
