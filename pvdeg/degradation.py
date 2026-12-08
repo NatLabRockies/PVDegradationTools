@@ -2,6 +2,7 @@
 
 import numpy as np
 import pandas as pd
+from numpy.typing import ArrayLike
 from typing import Union
 from pvdeg import humidity
 
@@ -9,6 +10,7 @@ from . import (
     temperature,
     spectral,
     decorators,
+    utilities,
 )
 
 R_GAS = 0.00831446261815324  # Gas Constant in [kJ/mol*K]
@@ -945,3 +947,57 @@ def vecArrhenius(
         )
 
     return degradation / len(poa_global)
+
+
+def liu_eva_bulk(age_hours: ArrayLike, *, uv_correction: bool = True) -> pd.DataFrame:
+    """Calculate bulk EVA aging using Liu et al. (doi:10.1002/pip.3771).
+
+    Parameters
+    ----------
+    age_hours : float or 1-D array-like
+        Field exposure in hours, from 0 to 262,800 inclusive (0-30 years
+        at 365 days/year, the range shown in Fig. 3A-B).
+    uv_correction : bool, default True
+        Apply SI Eq. S3; False selects the uncorrected curve in SI Fig. S1c.
+
+    Returns
+    -------
+    pandas.DataFrame
+        Remaining VA and PE bond fractions, degree of cure, Young's modulus
+        and yield strength (both MPa), indexed by ``age_hours``.
+
+    Notes
+    -----
+    Uses Eqs. 5, 6, 8, 10 and 11 with parameter set D046. PVDeg bounds the
+    fraction of original PE bonds remaining to [0, 1] before Eqs. 10-11.
+    This is consistent with SI Fig. S1c; the bound is not stated in Eq. 6.
+    """
+    hours = np.atleast_1d(age_hours)
+    if hours.ndim != 1 or hours.dtype.kind not in "iuf":
+        raise ValueError("age_hours must be a real number or a 1-D numeric array.")
+    if not np.all((hours >= 0) & (hours <= 30 * 365 * 24)):
+        raise ValueError("age_hours must be in [0, 262800] (0-30 field years).")
+    hours = hours.astype(float, copy=False)
+    p = utilities.get_kinetics("D046")
+
+    va = np.exp(-p["k_deac"] * hours)
+    cure = p["f_cl_max"] + (p["f_cl_0"] - p["f_cl_max"]) * np.exp(-p["k_cl"] * hours)
+    uv = p["k_uv"]
+    if uv_correction:
+        uv = uv * p["g1_amplitude"] * np.exp(-p["g1_decay"] * hours)
+    scission = -np.expm1(-p["k_scission"] * hours)
+    pe = 1 - p["a"] * (uv * (hours - scission / p["k_scission"]) - scission / p["b"])
+    pe = np.clip(pe, 0, 1)
+
+    va_share = p["alpha_va_0"]
+    strength_factor = (1 - va_share) * pe + va_share * va + p["w_cl"] * cure
+    return pd.DataFrame(
+        {
+            "va_fraction": va,
+            "pe_fraction": pe,
+            "crosslink_fraction": cure,
+            "youngs_modulus_mpa": p["E_0"] * strength_factor,
+            "yield_strength_mpa": p["sigma_y_0"] * strength_factor,
+        },
+        index=pd.Index(hours, name="age_hours"),
+    )

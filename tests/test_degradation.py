@@ -17,6 +17,40 @@ weather_df, meta = pvdeg.weather.read(PSM_FILE, "psm")
 INPUT_SPECTRA = os.path.join(TEST_DATA_DIR, r"spectra_pytest.csv")
 
 
+@pytest.mark.parametrize("correction", [False, True])
+def test_liu_eva_bulk_pe_curves(correction):
+    # Liu et al., doi:10.1002/pip.3771. These are SI Fig. S1c model curves,
+    # not measurements. Integer vs float plot vertices differ by up to 0.00035.
+    ref = pd.read_csv(TEST_DATA_DIR / "liu_eva" / "fig_s1c_pe_bond_fraction.csv")
+    state = pvdeg.degradation.liu_eva_bulk(
+        ref.age_years * 8760, uv_correction=correction
+    )
+    expected = ref[f"pe_fraction_{'with' if correction else 'no'}_correction"]
+    np.testing.assert_allclose(state.pe_fraction, expected, atol=0.0004, rtol=0)
+
+
+def test_liu_eva_bulk_mechanics_curves():
+    # Solid default model curves in Fig. 3A-B. Allow three vertical pixels
+    # in each panel, not the scatter of the experimental modulus measurements.
+    ref = pd.read_csv(TEST_DATA_DIR / "liu_eva" / "fig_3ab_bulk_mechanics.csv")
+    state = pvdeg.degradation.liu_eva_bulk(ref.age_years * 8760)
+    for prop, tolerance in [("youngs_modulus_mpa", 0.30), ("yield_strength_mpa", 0.07)]:
+        np.testing.assert_allclose(state[prop], ref[prop], atol=tolerance, rtol=0)
+
+
+def test_liu_eva_bulk_pe_bounds():
+    # Eq. 6 slightly exceeds one at 175 h and is negative at 30 years.
+    state = pvdeg.degradation.liu_eva_bulk([175, 30 * 8760])
+    assert state.loc[175, "pe_fraction"] == 1
+    assert state.loc[30 * 8760, "pe_fraction"] == 0
+
+
+@pytest.mark.parametrize("age", [-0.01, 30 * 8760 + 1, np.nan, np.inf, [[0, 1]]])
+def test_liu_eva_bulk_rejects_invalid_age(age):
+    with pytest.raises(ValueError, match="age_hours"):
+        pvdeg.degradation.liu_eva_bulk(age)
+
+
 def test_vantHoff_deg():
     # test the vantHoff degradation acceleration factor
 

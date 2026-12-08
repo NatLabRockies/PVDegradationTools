@@ -1178,5 +1178,25 @@
         "srv_ab": {"value": 0, "units": ""},
         "srv_bc": {"value": 0, "units": ""},
         "comments": "Lit BO-LID + fit to Qcells destab"
+    },
+    "D046": {
+        "Reference": "K. Liu, P. Thornton, D. R. D'hooge and R. H. Dauskardt, Predicting encapsulant delamination in photovoltaic modules bridging photochemical reaction kinetics and fracture mechanics, Progress in Photovoltaics 32 (2024), 317-329. Tables 1-2, section 3.1 and supporting information S1.",
+        "doi": "10.1002/pip.3771",
+        "Material": "EVA, 33% vinyl acetate by mass",
+        "EquationType": "liu_eva_bulk",
+        "k_deac": {"value": 2.60e-5, "units": "h^-1"},
+        "k_uv": {"value": 1.25e-5, "units": "h^-1"},
+        "k_scission": {"value": 8.90e-7, "units": "h^-1"},
+        "k_cl": {"value": 7.40e-5, "units": "h^-1"},
+        "a": {"value": 100, "units": "-"},
+        "b": {"value": 1000, "units": "-"},
+        "g1_amplitude": {"value": 0.22, "units": "-"},
+        "g1_decay": {"value": 7.5e-6, "units": "h^-1"},
+        "f_cl_0": {"value": 0.60, "units": "-"},
+        "f_cl_max": {"value": 0.95, "units": "-"},
+        "alpha_va_0": {"value": 0.138, "units": "-"},
+        "w_cl": {"value": 2, "units": "-"},
+        "E_0": {"value": 8, "units": "MPa"},
+        "sigma_y_0": {"value": 2.2, "units": "MPa"}
     }
 }
