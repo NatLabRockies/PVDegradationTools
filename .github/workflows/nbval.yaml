@@ -25,6 +25,7 @@ jobs:
         "02_degradation/04_letid_outdoor_scenario.ipynb:45"
         "02_degradation/05_letid_passivated_wafer.ipynb:80"
         "02_degradation/06_vant_hoff_degradation_model.ipynb:5"
+        "02_degradation/07_liu_eva_bulk_validation.ipynb:10"
         "03_monte_carlo/01_arrhenius.ipynb:180"
         "03_monte_carlo/02_standoff.ipynb:30"
         "06_advanced/01_custom_functions_nopython.ipynb:30"
