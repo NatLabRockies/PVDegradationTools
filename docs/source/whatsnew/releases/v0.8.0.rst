@@ -29,6 +29,20 @@ Bug Fixes
   ``pvdeg.utilities._add_material()`` so re-serializing an existing data file
   (e.g. ``O2permeation.json`` during tests) produces no spurious diff,
   including on Windows. (:pull:`384`)
+- Fix :py:func:`pvdeg.weather.read` interpreting UTC timestamps in NSRDB files
+  as local time. For example, at a site in UTC-7, an observation at 18:30 UTC
+  corresponds to 11:30 local time. The reader previously placed it at 18:30
+  local time, seven hours late. It now uses the file's ``Time Zone`` to localize
+  timestamps. With the default mapping, ``tz`` still holds the site's
+  ``Local Time Zone``. Reading the file with ``map_variables=False`` no longer
+  raises ``KeyError: 'tz'``.
+  (:issue:`162`, :pull:`385`)
+
+
+Testing
+-------
+- Test that an NSRDB file downloaded in UTC is read at the same instants as the
+  same data downloaded in local time. (:issue:`162`, :pull:`385`)
 
 
 Documentation
@@ -41,3 +55,4 @@ Contributors
 ------------
 - Rajiv Daxini (:ghuser:`RDaxini`)
 - Martin Springer (:ghuser:`martin-springer`)
+- maoji-y (:ghuser:`maoji-y`)
