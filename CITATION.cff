@@ -52,3 +52,35 @@ url: "https://pvdegradationtools.readthedocs.io"
 type: software
 version: 0.7.6
 date-released: 2026-11-17
+preferred-citation:
+  type: article
+  title: "PVDeg: a Python package for modeling degradation of solar photovoltaic systems"
+  authors:
+    - family-names: Daxini
+      given-names: Rajiv
+      affiliation: National Laboratory of the Rockies
+      orcid: "https://orcid.org/0000-0003-1993-9408"
+    - family-names: Ovaitt
+      given-names: Silvana
+      affiliation: National Laboratory of the Rockies
+      orcid: "https://orcid.org/0000-0003-0180-728X"
+    - family-names: Springer
+      given-names: Martin
+      affiliation: National Laboratory of the Rockies
+      orcid: "https://orcid.org/0000-0001-6803-108X"
+    - family-names: Ford
+      given-names: Tobin
+      affiliation: National Laboratory of the Rockies
+      orcid: "https://orcid.org/0009-0000-7428-5625"
+    - family-names: Kempe
+      given-names: Michael
+      affiliation: National Laboratory of the Rockies
+      orcid: "https://orcid.org/0000-0003-3312-0482"
+  journal: "Journal of Open Source Software"
+  volume: 11
+  issue: 127
+  start: 10617
+  year: 2026
+  month: 11
+  doi: 10.21105/joss.10617
+  url: "https://doi.org/10.21105/joss.10617"
