@@ -31,7 +31,7 @@ jobs:
           pip install --timeout=300 -e .[test]
           pip install --upgrade certifi
           pip install pip-system-certs
-          pip install testbook nbval global_land_mask dotenv imageio nrel-pysam
+          pip install testbook nbval global_land_mask dotenv imageio nlr-pysam
           pip install nbconvert[webpdf]
       - name: Run all testbook notebooks in one environment
         env:

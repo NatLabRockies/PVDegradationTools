@@ -78,13 +78,13 @@ test = [
     "pytest-cov",
     "nbval",
     "scikit-learn",
-    "NREL-PySAM",
+    "NLR-PySAM",
 ]
 books = [
     "jupyter-book<2.0",
 ]
 sam = [
-    "NREL-PySAM",
+    "NLR-PySAM",
 ]
 dev = [
     "pre-commit",
