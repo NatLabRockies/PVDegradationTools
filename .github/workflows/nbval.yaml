@@ -174,7 +174,7 @@ jobs:
           python -m pip install --upgrade pip wheel
           pip install --timeout=300 -r tutorials/requirements.txt
           pip install --timeout=300 -e .[test]
-          pip install nbval global_land_mask dotenv imageio nrel-pysam
+          pip install nbval global_land_mask dotenv imageio nlr-pysam
           pip install nbconvert[webpdf]
           pip install --upgrade certifi
           pip install pip-system-certs
