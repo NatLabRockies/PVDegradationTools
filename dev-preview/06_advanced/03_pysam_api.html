@@ -657,7 +657,7 @@ model for that one site.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>966537.7239838529
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>974709.6741169309
 </pre></div>
 </div>
 </div>
@@ -733,12 +733,6 @@ the scalar we want to map — <code class="docutils literal notranslate"><span c
     <span class="n">func</span><span class="o">=</span><span class="n">pysam_annual_energy</span><span class="p">,</span>
     <span class="n">template</span><span class="o">=</span><span class="n">template</span><span class="p">,</span>
 <span class="p">)</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>D:\repos\public\PVDegradationTools\pvdeg\utilities.py:1570: FutureWarning: dropping variables using `drop` is deprecated; use drop_vars.
-  stacked = ds_gids.drop(["gid"])
 </pre></div>
 </div>
 </div>
@@ -1292,20 +1286,14 @@ dl.xr-attrs {
   filter: drop-shadow(1px 1px 5px var(--xr-font-color2));
   stroke-width: 0.8px;
 }
-</style><pre class='xr-text-repr-fallback'>&lt;xarray.Dataset&gt; Size: 232B
-Dimensions:              (latitude: 4, longitude: 5)
+</style><pre class='xr-text-repr-fallback'>&lt;xarray.Dataset&gt; Size: 88B
+Dimensions:              (latitude: 2, longitude: 3)
 Coordinates:
-  * latitude             (latitude) float64 32B 39.41 39.69 39.81 39.89
-  * longitude            (longitude) float64 40B -106.4 -106.3 ... -106.2 -106.1
+  * latitude             (latitude) float64 16B 39.69 39.89
+  * longitude            (longitude) float64 24B -106.4 -106.3 -106.3
 Data variables:
-    pysam_annual_energy  (latitude, longitude) float64 160B nan nan ... nan nan</pre><div class='xr-wrap' style='display:none'><div class='xr-header'><div class='xr-obj-type'>xarray.Dataset</div></div><ul class='xr-sections'><li class='xr-section-item'><input id='section-8597404a-bfb2-4202-b7a6-512ed6989048' class='xr-section-summary-in' type='checkbox' disabled /><label for='section-8597404a-bfb2-4202-b7a6-512ed6989048' class='xr-section-summary'>Dimensions:</label><div class='xr-section-inline-details'><ul class='xr-dim-list'><li><span class='xr-has-index'>latitude</span>: 4</li><li><span class='xr-has-index'>longitude</span>: 5</li></ul></div></li><li class='xr-section-item'><input id='section-b58a8d78-73c1-43f2-a77b-96dea2812428' class='xr-section-summary-in' type='checkbox' checked /><label for='section-b58a8d78-73c1-43f2-a77b-96dea2812428' class='xr-section-summary' title='Expand/collapse section'>Coordinates: <span>(2)</span></label><div class='xr-section-inline-details'></div><div class='xr-section-details'><ul class='xr-var-list'><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>latitude</span></div><div class='xr-var-dims'>(latitude)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>39.41 39.69 39.81 39.89</div><input id='attrs-253dab3a-8ce6-4a13-b6e4-4b4d598fb9f0' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-253dab3a-8ce6-4a13-b6e4-4b4d598fb9f0' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-2981c92a-9493-474c-9ac9-c7c92dee2660' class='xr-var-data-in' type='checkbox'><label for='data-2981c92a-9493-474c-9ac9-c7c92dee2660' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><pre>array([39.41, 39.69, 39.81, 39.89])</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>longitude</span></div><div class='xr-var-dims'>(longitude)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>-106.4 -106.3 -106.3 -106.2 -106.1</div><input id='attrs-f545817d-22d2-42d4-9659-13d70df44385' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-f545817d-22d2-42d4-9659-13d70df44385' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-4db73251-84c4-4d5b-8ee1-7a9b40280a1e' class='xr-var-data-in' type='checkbox'><label for='data-4db73251-84c4-4d5b-8ee1-7a9b40280a1e' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><pre>array([-106.42, -106.3 , -106.26, -106.18, -106.14])</pre></div></li></ul></div></li><li class='xr-section-item'><input id='section-6117b2bd-c654-4076-905e-2e062ba215d2' class='xr-section-summary-in' type='checkbox' checked /><label for='section-6117b2bd-c654-4076-905e-2e062ba215d2' class='xr-section-summary' title='Expand/collapse section'>Data variables: <span>(1)</span></label><div class='xr-section-inline-details'></div><div class='xr-section-details'><ul class='xr-var-list'><li class='xr-var-item'><div class='xr-var-name'><span>pysam_annual_energy</span></div><div class='xr-var-dims'>(latitude, longitude)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>nan nan nan nan ... nan nan nan</div><input id='attrs-a126c936-33d0-4b96-96bc-491e765b18ba' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-a126c936-33d0-4b96-96bc-491e765b18ba' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-c74a3aaa-61ed-4028-ae25-3fa8021d816e' class='xr-var-data-in' type='checkbox'><label for='data-c74a3aaa-61ed-4028-ae25-3fa8021d816e' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><pre>array([[            nan,             nan,             nan,
-                    nan, 413585.96755058],
-       [            nan,             nan, 381370.00497187,
-                    nan,             nan],
-       [            nan,             nan,             nan,
-        365494.6511454 , 370688.59421045],
-       [392743.65016763, 367897.0712676 ,             nan,
-                    nan,             nan]])</pre></div></li></ul></div></li></ul></div></div></div></div>
+    pysam_annual_energy  (latitude, longitude) float64 48B nan nan ... nan</pre><div class='xr-wrap' style='display:none'><div class='xr-header'><div class='xr-obj-type'>xarray.Dataset</div></div><ul class='xr-sections'><li class='xr-section-item'><input id='section-be899740-4027-4bc3-a5c4-0b1486f8083c' class='xr-section-summary-in' type='checkbox' disabled /><label for='section-be899740-4027-4bc3-a5c4-0b1486f8083c' class='xr-section-summary'>Dimensions:</label><div class='xr-section-inline-details'><ul class='xr-dim-list'><li><span class='xr-has-index'>latitude</span>: 2</li><li><span class='xr-has-index'>longitude</span>: 3</li></ul></div></li><li class='xr-section-item'><input id='section-22c96ad5-f753-4534-b3ed-60b2b4034d3c' class='xr-section-summary-in' type='checkbox' checked /><label for='section-22c96ad5-f753-4534-b3ed-60b2b4034d3c' class='xr-section-summary' title='Expand/collapse section'>Coordinates: <span>(2)</span></label><div class='xr-section-inline-details'></div><div class='xr-section-details'><ul class='xr-var-list'><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>latitude</span></div><div class='xr-var-dims'>(latitude)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>39.69 39.89</div><input id='attrs-ab85093f-02be-4e73-881d-1cc58394c8ca' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-ab85093f-02be-4e73-881d-1cc58394c8ca' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-ae207c47-aaf5-4878-b0f5-f93ff72dc083' class='xr-var-data-in' type='checkbox'><label for='data-ae207c47-aaf5-4878-b0f5-f93ff72dc083' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><pre>array([39.69, 39.89])</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>longitude</span></div><div class='xr-var-dims'>(longitude)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>-106.4 -106.3 -106.3</div><input id='attrs-c0c013e4-5de1-4f2d-a1be-e32c46639282' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-c0c013e4-5de1-4f2d-a1be-e32c46639282' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-17d16aec-0db9-46ae-b685-a8c36c34310f' class='xr-var-data-in' type='checkbox'><label for='data-17d16aec-0db9-46ae-b685-a8c36c34310f' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><pre>array([-106.42, -106.3 , -106.26])</pre></div></li></ul></div></li><li class='xr-section-item'><input id='section-237c0f46-e3fc-4582-8485-e676066777d8' class='xr-section-summary-in' type='checkbox' checked /><label for='section-237c0f46-e3fc-4582-8485-e676066777d8' class='xr-section-summary' title='Expand/collapse section'>Data variables: <span>(1)</span></label><div class='xr-section-inline-details'></div><div class='xr-section-details'><ul class='xr-var-list'><li class='xr-var-item'><div class='xr-var-name'><span>pysam_annual_energy</span></div><div class='xr-var-dims'>(latitude, longitude)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>nan nan 3.881e+05 ... 3.743e+05 nan</div><input id='attrs-81226daf-8879-4b1b-a46b-c93e274ab8e6' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-81226daf-8879-4b1b-a46b-c93e274ab8e6' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-0148dd58-437c-49e9-8898-15e21e3906ab' class='xr-var-data-in' type='checkbox'><label for='data-0148dd58-437c-49e9-8898-15e21e3906ab' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><pre>array([[            nan,             nan, 388122.31751675],
+       [399658.45006739, 374325.18603932,             nan]])</pre></div></li></ul></div></li></ul></div></div></div></div>
 </div>
 </section>
 <section id="map-the-results">
@@ -1335,7 +1323,7 @@ Data variables:
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/eae8a0af4a4314c27edb8310420e11bb9af86a7dfbb561e78ce19b9b0d559fde.png" src="../_images/eae8a0af4a4314c27edb8310420e11bb9af86a7dfbb561e78ce19b9b0d559fde.png" />
+<img alt="../_images/0bb3a9e36e25d8a6fe2be47a2b2e33662583673a6f647fdf9e69ecd434231445.png" src="../_images/0bb3a9e36e25d8a6fe2be47a2b2e33662583673a6f647fdf9e69ecd434231445.png" />
 </div>
 </div>
 </section>
