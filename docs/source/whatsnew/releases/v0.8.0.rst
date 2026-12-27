@@ -29,12 +29,28 @@ Bug Fixes
   ``pvdeg.utilities._add_material()`` so re-serializing an existing data file
   (e.g. ``O2permeation.json`` during tests) produces no spurious diff,
   including on Windows. (:pull:`384`)
+- Fix ``pvdeg.pysam.pysam()`` failing for ``pvsamv1`` with PySAM 8.0, which requires
+  the new ``use_snow_weather_file`` and ``snow_array`` inputs that older SAM
+  configuration files and some PySAM default configurations do not set. When unset,
+  they now default to the pre-8.0 behavior (snow depth read from the weather file).
+  (:pull:`387`)
 
 
 Documentation
 -------------
 - Update the ``04_scenario`` tutorials to the new ``Scenario.addJob`` API.
   (:pull:`382`)
+- Rerun the ``06_advanced`` PySAM tutorials (``02_pysam_single_location`` and
+  ``03_pysam_api``) with PySAM 8.0. (:pull:`387`)
+
+
+Dependencies
+------------
+- Replace the obsolete ``NREL-PySAM`` package with its renamed successor
+  ``NLR-PySAM`` in the ``sam`` and ``test`` extras and the notebook CI workflows. Both
+  provide the same ``PySAM`` module, so uninstall ``NREL-PySAM`` before installing
+  ``NLR-PySAM`` to avoid conflicting installations. The expected PySAM results in
+  ``tests/test_pysam.py`` are updated for PySAM 8.0. (:pull:`387`)
 
 
 Contributors
