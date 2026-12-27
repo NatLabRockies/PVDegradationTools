@@ -38,7 +38,7 @@ Available Optional Groups
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
 **sam** - System Advisor Model Integration
-    Adds NREL-PySAM for detailed system performance modeling and integration with SAM.
+    Adds NLR-PySAM for detailed system performance modeling and integration with SAM.
     Required for agrivoltaics and advanced system modeling workflows.
 
     .. code-block:: bash

@@ -223,7 +223,7 @@ def pysam(
         import PySAM.Pvwattsv8 as pv8
     except ModuleNotFoundError:
         logger.info(
-            "pysam not found. run `pip install pvdeg[sam]` to install the NREL-PySAM \
+            "pysam not found. run `pip install pvdeg[sam]` to install the NLR-PySAM \
             dependency"
         )
         return
@@ -269,6 +269,19 @@ def pysam(
     # Duplicate Columns in the dataframe seem to cause this issue
     # Error (-4) converting nested tuple 0 into row in matrix.
     pysam_model.SolarResource.solar_resource_data = sr
+
+    # PySAM >= 8.0 requires these pvsamv1 inputs; older SAM configs lack them.
+    # Defaults reproduce pre-8.0 behavior (snow depth read from the weather file).
+    if pv_model == "pvsamv1":
+        for key, default in (("use_snow_weather_file", 1), ("snow_array", (0,))):
+            try:
+                pysam_model.value(key)
+            except Exception:
+                try:
+                    pysam_model.value(key, default)
+                except Exception:
+                    pass  # not an input in PySAM < 8.0
+
     pysam_model.execute()
     outputs = pysam_model.Outputs.export()
 

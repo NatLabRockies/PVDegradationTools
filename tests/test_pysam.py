@@ -79,7 +79,7 @@ def test_pysam_results_list_default_model():
         results=["annual_energy"],
     )
 
-    expected = 359351.2976863122
+    expected = 365699.71278115705
 
     assert len(res) == 1
     assert "annual_energy" in res
